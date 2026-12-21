@@ -1,0 +1,4 @@
+comparison,IC_a,IC_b,IC_difference,p_IC_difference,MSE_difference_x1e8,p_MSE_difference
+Pooled-50 GBM vs Single GBM,0.00648,0.002068,0.004412,0.055389,-2.63053,0.0
+Pooled-50 Ridge vs Single Ridge,0.007694,0.003716,0.003977,0.07428,-2.052788,0.0
+Pooled-50 GBM vs Pooled-50 Ridge,0.00648,0.007694,-0.001214,0.510038,0.124615,0.259007

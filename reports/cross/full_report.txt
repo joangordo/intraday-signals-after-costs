@@ -1,0 +1,135 @@
+
+==============================================================================
+1. UNIVERSE AND DATA
+==============================================================================
+50 stocks: AAPL, FB, AMZN, MSFT, GOOGL, BAC, NFLX, GOOG, XOM, JPM, GE, PFE, GILD, C, CVX, T, JNJ, WFC, MCD, VZ, PG, INTC, GS, WMT, CSCO, DIS, V, HD, BA, KO, SLB, IBM, CMCSA, CMG, CELG, AMGN, BRK.B, ORCL, QCOM, NKE, AVGO, MRK, UTX, SBUX, COP, AIG, PEP, F, ABBV, BIIB
+Downloading minute bars (first run only; about 2 hours for 50 stocks, resumable)...
+  [1/50] AAPL: 0 new bars (0 s)
+  [2/50] FB: 0 new bars (0 s)
+  [3/50] AMZN: 0 new bars (0 s)
+  [4/50] MSFT: 0 new bars (0 s)
+  [5/50] GOOGL: 0 new bars (0 s)
+  [6/50] BAC: 0 new bars (0 s)
+  [7/50] NFLX: 0 new bars (0 s)
+  [8/50] GOOG: 0 new bars (0 s)
+  [9/50] XOM: 0 new bars (0 s)
+  [10/50] JPM: 0 new bars (0 s)
+  [11/50] GE: 0 new bars (0 s)
+  [12/50] PFE: 0 new bars (0 s)
+  [13/50] GILD: 0 new bars (0 s)
+  [14/50] C: 0 new bars (0 s)
+  [15/50] CVX: 0 new bars (0 s)
+  [16/50] T: 0 new bars (0 s)
+  [17/50] JNJ: 0 new bars (0 s)
+  [18/50] WFC: 0 new bars (0 s)
+  [19/50] MCD: 0 new bars (0 s)
+  [20/50] VZ: 0 new bars (0 s)
+  [21/50] PG: 0 new bars (0 s)
+  [22/50] INTC: 0 new bars (0 s)
+  [23/50] GS: 0 new bars (0 s)
+  [24/50] WMT: 0 new bars (0 s)
+  [25/50] CSCO: 0 new bars (0 s)
+  [26/50] DIS: 0 new bars (0 s)
+  [27/50] V: 0 new bars (0 s)
+  [28/50] HD: 0 new bars (0 s)
+  [29/50] BA: 0 new bars (0 s)
+  [30/50] KO: 0 new bars (0 s)
+  [31/50] SLB: 0 new bars (0 s)
+  [32/50] IBM: 0 new bars (0 s)
+  [33/50] CMCSA: 0 new bars (0 s)
+  [34/50] CMG: 0 new bars (0 s)
+  [35/50] CELG: 0 new bars (0 s)
+  [36/50] AMGN: 0 new bars (0 s)
+  [37/50] BRK.B: 0 new bars (0 s)
+  [38/50] ORCL: 0 new bars (0 s)
+  [39/50] QCOM: 0 new bars (0 s)
+  [40/50] NKE: 0 new bars (0 s)
+  [41/50] AVGO: 0 new bars (0 s)
+  [42/50] MRK: 0 new bars (0 s)
+  [43/50] UTX: 0 new bars (0 s)
+  [44/50] SBUX: 0 new bars (0 s)
+  [45/50] COP: 0 new bars (0 s)
+  [46/50] AIG: 0 new bars (0 s)
+  [47/50] PEP: 0 new bars (0 s)
+  [48/50] F: 0 new bars (0 s)
+  [49/50] ABBV: 0 new bars (0 s)
+  [50/50] BIIB: 0 new bars (0 s)
+Stocks without data at the provider (lost to survivorship): 0
+Panel: 50 stocks x 2659 days; available stock-days: 97.6 %
+Panel: 50 stocks, 2659 days (2016-04-01 -> 2026-11-30); 97.6 % of stock-days available.
+train       2016-04-04 -> 2020-12-31
+validation  2021-01-04 -> 2022-12-30
+test        2023-01-03 -> 2026-11-30
+
+==============================================================================
+2. FEATURES AND TARGET
+==============================================================================
+4,255,878 stock-moments (a decision every 10 minutes from 10:00), 24 features; target: next 30-minute return relative to the other stocks, divided by the stock's daily volatility.
+Features: ret_1m, ret_5m, ret_15m, ret_30m, ret_60m, ret_120m, ret_open, gap, rv_30m, volume_rel, rel_ret_1m, rel_ret_5m, rel_ret_15m, rel_ret_30m, rel_ret_60m, rel_ret_120m, rel_ret_open, same_window_prev_day, same_window_prev_20d, market_ret_5m, market_ret_30m, market_ret_open, minute_of_day, minutes_to_close
+
+==============================================================================
+3. MODELS: EACH STOCK ALONE VS POOLED GROUPS OF STOCKS
+==============================================================================
+  refit 2019-01-02: forecasts until 2019-12-31 (18 s)
+  refit 2020-01-02: forecasts until 2020-12-31 (20 s)
+  refit 2021-01-04: forecasts until 2021-12-31 (18 s)
+  refit 2022-01-03: forecasts until 2022-12-30 (24 s)
+  refit 2023-01-03: forecasts until 2023-12-29 (33 s)
+  refit 2024-01-02: forecasts until 2024-12-31 (32 s)
+  refit 2025-01-02: forecasts until 2025-12-31 (30 s)
+  refit 2026-01-02: forecasts until 2026-11-30 (34 s)
+Pooled groups (nested, fixed random order): 5: BAC, DIS, PG, BIIB, NKE; 10: BAC, DIS, PG, BIIB, NKE, HD, F, AIG...; 25: BAC, DIS, PG, BIIB, NKE, HD, F, AIG...; 50: BAC, DIS, PG, BIIB, NKE, HD, F, AIG...
+
+Accuracy on validation at non-overlapping moments. IC: mean rank correlation across stocks between forecast and outcome (IC_t: t-statistic). seen / unseen: stocks inside / outside the pooled group.
+                   stocks_in_training  IC_all  IC_t_all  IC_pos_%_all  R2_%_all  IC_seen  IC_t_seen  IC_pos_%_seen  R2_%_seen  IC_unseen  IC_t_unseen  IC_pos_%_unseen  R2_%_unseen
+learner model                                                                                                                                                                      
+GBM     Single                      1  0.0048    2.0872       50.9273   -0.3873      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+Ridge   Single                      1  0.0063    2.7485       50.7273   -0.6610      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+GBM     Pooled-5                    5  0.0067    2.5818       51.4803   -0.0937      NaN        NaN            NaN    -0.0533     0.0060       2.2193          50.8785      -0.0984
+Ridge   Pooled-5                    5 -0.0029   -0.9654       49.9273   -0.4732      NaN        NaN            NaN    -0.7174    -0.0032      -1.0007          49.8364      -0.4446
+GBM     Pooled-10                  10  0.0084    3.2427       51.2404   -0.0196   0.0051     0.9761        50.1422     0.0141     0.0090       3.1676          51.6743      -0.0289
+Ridge   Pooled-10                  10 -0.0018   -0.5825       49.6727   -0.0900  -0.0025    -0.4936        49.6545    -0.0854    -0.0021      -0.6271          49.7818      -0.0913
+GBM     Pooled-25                  25  0.0131    4.8589       52.6009    0.0059   0.0139     4.0912        51.6164     0.0082     0.0145       4.1731          52.2342       0.0039
+Ridge   Pooled-25                  25  0.0026    0.8427       50.3818   -0.0093   0.0003     0.0814        50.2727    -0.0402     0.0057       1.4673          50.6364       0.0171
+GBM     Pooled-50                  50  0.0079    2.9795       51.9091    0.0036      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+Ridge   Pooled-50                  50  0.0056    1.6723       50.8000    0.0101      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+
+Accuracy on test at non-overlapping moments. IC: mean rank correlation across stocks between forecast and outcome (IC_t: t-statistic). seen / unseen: stocks inside / outside the pooled group.
+                   stocks_in_training  IC_all  IC_t_all  IC_pos_%_all  R2_%_all  IC_seen  IC_t_seen  IC_pos_%_seen  R2_%_seen  IC_unseen  IC_t_unseen  IC_pos_%_unseen  R2_%_unseen
+learner model                                                                                                                                                                      
+GBM     Single                      1  0.0021    1.3069       50.7576   -0.3317      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+Ridge   Single                      1  0.0037    2.3150       51.2252   -0.2510      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+GBM     Pooled-5                    5  0.0006    0.3286       50.0939   -0.0886      NaN        NaN            NaN    -0.1494     0.0005       0.2882          50.3102      -0.0833
+Ridge   Pooled-5                    5 -0.0043   -2.1732       49.0554   -0.2416      NaN        NaN            NaN    -0.3567    -0.0042      -2.0108          48.9993      -0.2316
+GBM     Pooled-10                  10  0.0048    2.7215       50.8698   -0.0810   0.0069     1.9770        50.4115    -0.0646     0.0044       2.3055          51.3842      -0.0842
+Ridge   Pooled-10                  10  0.0012    0.6075       50.1684   -0.0587  -0.0052    -1.4678        49.3172    -0.0754     0.0027       1.2438          50.4396      -0.0554
+GBM     Pooled-25                  25  0.0059    3.3817       51.7677   -0.0182   0.0068     2.9123        50.3461    -0.0097     0.0052       2.2890          50.7950      -0.0278
+Ridge   Pooled-25                  25  0.0042    2.0536       50.9446   -0.0166   0.0005     0.1932        49.8410    -0.0119     0.0063       2.4815          51.1691      -0.0220
+GBM     Pooled-50                  50  0.0065    3.6000       51.7209   -0.0264      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+Ridge   Pooled-50                  50  0.0077    3.6665       51.2159   -0.0119      NaN        NaN            NaN        NaN        NaN          NaN              NaN          NaN
+
+Paired comparisons on test (positive IC difference / negative MSE difference: the first model is better)
+                                   IC_a   IC_b  IC_difference  p_IC_difference  MSE_difference_x1e8  p_MSE_difference
+comparison                                                                                                           
+Pooled-50 GBM vs Single GBM      0.0065 0.0021         0.0044           0.0554              -2.6305            0.0000
+Pooled-50 Ridge vs Single Ridge  0.0077 0.0037         0.0040           0.0743              -2.0528            0.0000
+Pooled-50 GBM vs Pooled-50 Ridge 0.0065 0.0077        -0.0012           0.5100               0.1246            0.2590
+
+==============================================================================
+4. DOES IT PAY? LONG-SHORT RANKING PORTFOLIO ON TEST
+==============================================================================
+Every 30 minutes: long the 5 stocks with the best forecast and short the 5 worst (half the capital per leg), or long only the 5 best; all positions closed at the end of the session. Base cost 2 bp per side.
+                            ann_return_%  volatility_%  sharpe  turnover_per_day  breakeven_bp  gross_bp_per_day  profit_usd  max_drawdown_%  p_hac  p_hac_holm  sharpe@0bp  sharpe@0.5bp  sharpe@1bp  sharpe@2bp  sharpe@5bp  p_placebo
+model           side                                                                                                                                                                                                                    
+Single GBM      long-short       -68.168         5.820 -11.713            13.311        -0.032            -0.429  -9,286.012         -92.888  0.000       0.000      -0.187        -3.080      -5.968     -11.713     -28.454      0.005
+                long-only        -69.807        12.477  -5.595            13.643        -0.030            -0.415  -9,345.486         -93.719  0.000       0.000      -0.084        -1.463      -2.842      -5.595     -13.775      0.005
+Pooled-50 GBM   long-short       -82.965         7.018 -11.821            16.707         0.029             0.491  -9,598.422         -96.000  0.000       0.000       0.175        -2.811      -5.808     -11.821     -29.880      0.005
+                long-only        -87.636        13.739  -6.379            17.533         0.017             0.291  -9,673.799         -97.008  0.000       0.000       0.053        -1.550      -3.156      -6.379     -16.103      0.010
+Pooled-50 Ridge long-short       -87.497         8.055 -10.862            17.836         0.053             0.952  -9,664.046         -96.640  0.000       0.000       0.295        -2.478      -5.263     -10.862     -27.808      0.005
+                long-only        -83.739        14.643  -5.719            18.160         0.170             3.089  -9,622.489         -96.563  0.000       0.000       0.528        -1.026      -2.586      -5.719     -15.207      0.005
+
+README.md part 3 results updated.
+
+Not investment advice: historical results of an educational project.
+
+Total time: 8.1 min. Output: D:\simeta-pc\Documents\Portfolio\intraday-signals-after-costs\reports\cross

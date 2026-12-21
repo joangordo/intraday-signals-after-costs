@@ -1,0 +1,17 @@
+asset,variant,spearman_sharpe,spearman_breakeven
+SPY,momentum long-short,0.62546,0.228784
+SPY,reversal long-short,0.818921,0.228784
+SPY,momentum long-only,0.595802,0.281365
+SPY,reversal long-only,0.803243,0.224787
+QQQ,momentum long-short,0.580924,0.161614
+QQQ,reversal long-short,0.710534,0.161614
+QQQ,momentum long-only,0.594557,0.357371
+QQQ,reversal long-only,0.676347,-0.050098
+GLD,momentum long-short,0.827373,0.014839
+GLD,reversal long-short,0.85076,0.014839
+GLD,momentum long-only,0.797533,-0.012256
+GLD,reversal long-only,0.81716,-0.090432
+TLT,momentum long-short,0.846887,0.174696
+TLT,reversal long-short,0.84744,0.174696
+TLT,momentum long-only,0.784922,-0.111157
+TLT,reversal long-only,0.838967,0.216605

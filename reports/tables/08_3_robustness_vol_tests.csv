@@ -1,0 +1,3 @@
+,sharpe,sharpe_bh,delta_sharpe,p_hac,p_hac_holm,p_bootstrap
+Vol. managed (HAR),0.769594,0.837555,-0.067961,0.612725,1.0,0.5725
+Vol. managed (GARCH),0.775743,0.837555,-0.061813,0.629721,1.0,0.597

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intraday-signals-after-costs"
+version = "1.1.0"
+description = "Do intraday trading signals survive transaction costs? Minute-bar backtests with statistical tests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Joan Gordó Guardia" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "statsmodels>=0.14.1",
+    "arch>=6.3",
+    "scikit-learn>=1.4",
+    "pyarrow>=14.0",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "beatbh @ git+https://github.com/joangordo/can-forecasts-beat-buy-and-hold.git@v1.0.1",
+]
+
+[tool.setuptools]
+packages = ["intraday"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore"]

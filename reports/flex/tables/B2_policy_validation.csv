@@ -1,0 +1,17 @@
+asset,learner,side,entry_bp,exit_bp,trades,median_holding_min,avg_net_bp,breakeven_bp,sharpe,deployable
+SPY,Ridge,long-short,5,0,618,77.0,-2.700478,-0.350239,-0.689771,False
+SPY,Ridge,long-only,5,0,388,58.0,-0.818852,0.590574,-0.189393,False
+SPY,GBM,long-short,2,0,524,270.0,0.452007,1.226004,0.084901,False
+SPY,GBM,long-only,2,0,400,52.0,1.827845,1.913922,0.371913,False
+QQQ,Ridge,long-short,5,0,797,75.0,-0.175618,0.912191,-0.042797,False
+QQQ,Ridge,long-only,5,0,484,59.0,0.17072,1.08536,0.034743,False
+QQQ,GBM,long-short,2,0,730,210.5,4.11287,3.056435,0.802344,True
+QQQ,GBM,long-only,5,0,417,57.0,2.912225,2.456113,0.490074,False
+GLD,Ridge,long-short,2,0,306,74.0,-0.890637,0.554681,-0.282648,False
+GLD,Ridge,long-only,2,0,192,69.0,-0.661841,0.669079,-0.152686,False
+GLD,GBM,long-short,5,0,220,283.0,-1.678914,0.160543,-0.399646,False
+GLD,GBM,long-only,5,1,158,43.0,0.222521,1.111261,0.063711,False
+TLT,Ridge,long-short,5,1,413,89.0,-1.564181,0.21791,-0.523305,False
+TLT,Ridge,long-only,5,0,57,117.0,3.824925,2.912463,0.59718,True
+TLT,GBM,long-short,5,0,451,191.0,-2.408562,-0.204281,-0.666722,False
+TLT,GBM,long-only,5,0,274,201.0,-1.579048,0.210476,-0.337455,False

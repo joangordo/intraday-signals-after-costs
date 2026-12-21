@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+statsmodels>=0.14.1
+arch>=6.3
+scikit-learn>=1.4
+pyarrow>=14.0
+requests>=2.31
+python-dotenv>=1.0
+pyyaml>=6.0
+pytest>=8.0
+beatbh @ git+https://github.com/joangordo/can-forecasts-beat-buy-and-hold.git@v1.0.1

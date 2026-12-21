@@ -1,0 +1,4 @@
+window,HAR factor (SPY),HAR factor (QQQ),HAR factor (GLD),HAR factor (TLT),GARCH factor (SPY),GARCH factor (QQQ),GARCH factor (GLD),GARCH factor (TLT)
+2020-2021,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75
+2022-2023,1.25,1.0,1.0,1.5,1.25,1.25,1.0,1.25
+2024-2026,1.5,0.75,1.25,1.5,0.75,0.75,1.25,1.5

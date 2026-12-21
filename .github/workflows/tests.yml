@@ -1,0 +1,19 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest
+      - name: End-to-end run on simulated data
+        run: python -m intraday --synthetic --quick --no-robustness
+      - name: End-to-end run of part 2 on simulated data
+        run: python -m intraday.flex --synthetic --quick --no-robustness
+      - name: End-to-end run of part 3 on simulated data
+        run: python -m intraday.cross --synthetic --quick

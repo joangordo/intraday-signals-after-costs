@@ -1,0 +1,21 @@
+# Secrets
+.env
+# Downloaded and simulated market data (provider terms of use: do not redistribute)
+data/
+# Synthetic and quick runs are never published
+reports_synthetic/
+reports_quick/
+reports_synthetic_quick/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Packaging
+build/
+*.egg-info/

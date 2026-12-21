@@ -1,0 +1,89 @@
+# Configuration for `python -m intraday`. Dates are inclusive. Times are New York time.
+
+data:
+  tickers: [SPY, QQQ, GLD, TLT]
+  start: "2016-01-01"
+  end: "2026-11-30"
+  feed: sip                    # Alpaca feed; falls back to iex if sip is refused
+  cache_dir: data              # downloaded data, not committed (provider terms of use)
+  min_coverage: 0.8            # drop days with fewer than 80 % of the expected minute bars
+
+split:                         # chronological: train | validation | test
+  train_end: "2020-12-31"
+  validation_end: "2022-12-31"
+
+costs:
+  scenarios_bp: [0, 0.5, 1, 2, 5]   # cost per side, basis points of the traded amount
+  base_bp: 1.0                      # used to tune thresholds and for the headline numbers
+  capital: 10000                    # USD per strategy and asset (1x notional, no leverage)
+
+momentum:                      # Gao, Han, Li & Zhou (2018): first half-hour -> last half-hour
+  sides: [long_short, long_only]
+
+models:
+  horizons_bars: [1, 6]        # 5-minute bars: 5 and 30 minutes
+  first_decision_bar: 5        # first decision at 10:00 (after six 5-minute bars)
+  forecast_start: "2018-01-01" # walk-forward forecasts from this date (expanding window)
+  refit_months: 3
+  max_train_rows: 150000       # most recent rows used at each refit
+  gbm_iterations: 200
+  threshold_multiples: [0, 0.25, 0.5, 1, 2]  # trade if |forecast| > m x base round-trip cost
+  sides: [long_short, long_only]
+
+selection:                     # a strategy is "deployable" only if, on validation at base cost,
+  min_sharpe: 0.50             #   its net Sharpe ratio reaches this level
+  min_trades: 50               #   and it completed at least this many trades
+
+volatility:
+  har_refit_days: 21
+  garch_refit_days: 21
+  vol_factors: [0.75, 1.0, 1.25, 1.5]
+  daily_costs: {commission: 0.0010, slippage: 0.0005}   # same as the daily project
+  rebalance_band: 0.10
+
+stats:
+  placebo_draws: 1000
+  bootstrap_reps: 2000
+  bootstrap_block: 20
+
+flex:                          # part 2: python -m intraday.flex
+  lookbacks: {start: 1, stop: 120, step: 1}   # minutes: every combination of look-back...
+  holdings: {start: 1, stop: 120, step: 1}    # ...and holding period, 1 to 120 minutes
+  spa_reps: 1000               # Hansen SPA test: stationary-bootstrap resamples
+  spa_block_days: 10           # mean block length (days)
+  learn_horizons: [1, 2, 3, 5, 7, 10, 15, 30, 60, 120]   # forecast horizons of the learned policy (minutes)
+  first_decision_minute: 15    # no decisions in the first 15 minutes (09:30-09:45)
+  forecast_start: "2018-01-01"
+  refit_months: 6
+  train_stride: 3              # training rows: one minute in three
+  max_train_rows: 120000
+  gbm_iterations: 100
+  entry_thresholds_bp: [0, 1, 2, 5]   # buy if best forecast - round-trip cost > threshold
+  exit_thresholds_bp: [0, 1]          # hold while some horizon still forecasts > threshold
+  sides: [long_short, long_only]
+
+cross:                         # part 3: python -m intraday.cross
+  n_stocks: 50                 # S&P 500 members on `asof`, ranked by median daily dollar volume...
+  asof: "2016-01-04"
+  selection_window: ["2016-01-04", "2016-03-31"]   # ...over this window; the study starts after it
+  start: "2016-04-01"
+  horizon_min: 30              # forecast and holding horizon
+  decision_step_min: 10        # training rows: one decision every 10 minutes
+  first_decision_minute: 30    # first decision at 10:00
+  forecast_start: "2019-01-01"
+  refit_months: 12
+  pooled_sizes: [5, 10, 25, 50]   # nested groups of stocks for the pooled models
+  max_train_rows: 2000000
+  gbm_iterations: 150
+  portfolio_k: 5               # long the 5 best, short the 5 worst (top and bottom 10 % of 50)
+  base_bp: 2.0                 # cost per side for individual stocks (wider spreads than SPY)
+  synthetic_stocks: 50
+
+robustness:                    # [validation_start, validation_end, test_end] on the same forecast path
+  windows:
+    - ["2018-01-01", "2019-12-31", "2021-12-31"]
+    - ["2020-01-01", "2021-12-31", "2023-12-31"]
+    - ["2022-01-01", "2023-12-31", "2026-11-30"]
+
+output_dir: reports
+seed: 42
